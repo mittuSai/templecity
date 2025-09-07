@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PujariLanguage extends Model
+{
+    protected $table = 'pujari_languages';
+
+    protected $guarded = [];
+
+
+    public function getLanguagesSpokenAttribute($value)
+    {
+        return $value ? explode(',', $value) : [];
+    }
+
+    public function setLanguagesSpokenAttribute($value)
+    {
+        $this->attributes['languages_spoken'] = is_array($value) ? implode(',', $value) : $value;
+    }
+
+    public function getLanguagesFluentInAttribute($value)
+    {
+        return $value ? explode(',', $value) : [];
+    }
+
+    public function setLanguagesFluentInAttribute($value)
+    {
+        $this->attributes['languages_fluent_in'] = is_array($value) ? implode(',', $value) : $value;
+    }
+
+    public function getCanPerformPujaInAttribute($value)
+    {
+        return $value ? explode(',', $value) : [];
+    }
+
+    public function setCanPerformPujaInAttribute($value)
+    {
+        $this->attributes['can_perform_puja_in'] = is_array($value) ? implode(',', $value) : $value;
+    }
+
+    public function pujari()
+    {
+        return $this->belongsTo(Pujari::class, 'pujari_id');
+    }
+}
